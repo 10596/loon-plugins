@@ -1,0 +1,34 @@
+#!name = Apple 全套外区解锁与分流
+#!desc = 强制 Apple 模型 CDN 直连（防卡 13%），并将 Apple 智能、News、国际地图、TV+、私密代理与 ChatGPT 扩展分流至指定海外策略组
+#!author = Self
+#!date = 2026-12-19
+[Rule]
+# 1. 静态模型下载 CDN 强制直连（置顶优先）
+DOMAIN-SUFFIX,cdn-apple.com,DIRECT
+# 2. Apple 定位、Siri、Apple 智能、News、国际地图、TV+ 与私密代理（在 Loon 插件页绑定美国节点组）
+DOMAIN-SUFFIX,ls.apple.com,PROXY
+DOMAIN,guzzoni.apple.com,PROXY
+DOMAIN-SUFFIX,smoot.apple.com,PROXY
+DOMAIN-SUFFIX,siri.apple.com,PROXY
+DOMAIN-SUFFIX,news-edge.apple.com,PROXY
+DOMAIN-SUFFIX,news-events.apple.com,PROXY
+DOMAIN-SUFFIX,apple.news,PROXY
+DOMAIN-SUFFIX,tv.apple.com,PROXY
+DOMAIN-SUFFIX,uts-api.itunes.apple.com,PROXY
+DOMAIN-SUFFIX,books.apple.com,PROXY
+DOMAIN-SUFFIX,podcasts.apple.com,PROXY
+DOMAIN-SUFFIX,cp4.cloudflare.com,PROXY
+DOMAIN-SUFFIX,apple-relay.apple.com,PROXY
+DOMAIN-SUFFIX,apple-relay.cloudflare.com,PROXY
+DOMAIN-SUFFIX,apple-relay.fastly-edge.com,PROXY
+DOMAIN-SUFFIX,apple-relay.mask.apple-dns.net,PROXY
+DOMAIN-SUFFIX,mask.icloud.com,PROXY
+DOMAIN-SUFFIX,mask-h2.icloud.com,PROXY
+DOMAIN-SUFFIX,mask-api.icloud.com,PROXY
+DOMAIN-SUFFIX,mask-api.fe.apple-dns.net,PROXY
+DOMAIN-SUFFIX,mask.apple-dns.net,PROXY
+DOMAIN-SUFFIX,mask-t.apple-dns.net,PROXY
+# 3. ChatGPT 扩展
+DOMAIN-SUFFIX,openai.com,PROXY
+DOMAIN-SUFFIX,chatgpt.com,PROXY
+DOMAIN-SUFFIX,oaiusercontent.com,PROXY
