@@ -1,6 +1,6 @@
 #!name = Apple 全套外区解锁与分流
 #!desc = 强制 Apple 模型 CDN 直连（防卡 13%），并将 Apple 智能、News、国际地图、TV+、私密代理与 ChatGPT 扩展分流至指定海外策略组
-#!author = Self
+#!author = yinsj
 #!date = 2026-12-19
 [Rule]
 # 1. 静态模型下载 CDN 强制直连（置顶优先）
