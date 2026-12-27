@@ -1,0 +1,12 @@
+# Bank App proxy-detection REJECT rules for Loon
+# Usage: remote rule with policy=REJECT
+#
+# Coverage notes (verified 2026-12-27 against Skip Proxy And Real-IP Lists plugin):
+# - ABC (abchina): msmp.abchina.com.cn is the verified detection domain, REJECT below.
+#   www.abchina.com.cn is covered by skip-proxy (DIRECT).
+# - CCB / CCB Life: yunbusiness.ccb.com covered by skip-proxy (DIRECT); no verified REJECT domain.
+# - PSBC: login-service.mobile-bank.psbc.com / mobile-bank.psbc.com covered by skip-proxy (DIRECT).
+# - BOC / BOC Life: system proxy detection via www.baidu.com covered by skip-proxy; no verified REJECT domain.
+# - ICBC / ICBC e-Life, CMB: no verified public REJECT detection domain found; do not block whole bank suffixes (would break the apps).
+#
+DOMAIN,msmp.abchina.com.cn
