@@ -1,12 +1,25 @@
-# Bank App proxy-detection REJECT rules for Loon
+# Bank / carrier App proxy-detection rules for Loon
 # Usage: remote rule with policy=REJECT
+# Only domains verified in public rule repos are listed as active REJECT rules.
+# skip-proxy / real-ip domains are documented in comments only: REJECT-ing them
+# would break one-click login / app traffic, they belong in [General], not here.
 #
-# Coverage notes (verified 2026-12-27 against Skip Proxy And Real-IP Lists plugin):
-# - ABC (abchina): msmp.abchina.com.cn is the verified detection domain, REJECT below.
-#   www.abchina.com.cn is covered by skip-proxy (DIRECT).
-# - CCB / CCB Life: yunbusiness.ccb.com covered by skip-proxy (DIRECT); no verified REJECT domain.
-# - PSBC: login-service.mobile-bank.psbc.com / mobile-bank.psbc.com covered by skip-proxy (DIRECT).
-# - BOC / BOC Life: system proxy detection via www.baidu.com covered by skip-proxy; no verified REJECT domain.
-# - ICBC / ICBC e-Life, CMB: no verified public REJECT detection domain found; do not block whole bank suffixes (would break the apps).
+# Sources (checked 2026-12-27):
+# - Tartarus2014/Loon-Script Plugin/skip-proxy.lpx + skip-proxy.md
+# - nadav-cheung/surge-rules skip-proxy-lists.sgmodule (bank suffixes, skip-proxy)
+#
+# Banks:
+# - ABC: msmp.abchina.com.cn REJECT (Tartarus2014); www.abchina.com.cn skip-proxy.
+# - CCB Life: yunbusiness.ccb.com skip-proxy (Tartarus2014); *.ccb.com skip-proxy (nadav-cheung).
+# - PSBC: login-service.mobile-bank.psbc.com, mobile-bank.psbc.com skip-proxy (Tartarus2014); *.psbc.com (nadav-cheung).
+# - BOC Life: detection via www.baidu.com skip-proxy (Tartarus2014); *.boc.cn skip-proxy (nadav-cheung).
+# - Bankcomm: *.bankcomm.com skip-proxy (nadav-cheung).
+# - ICBC e-Life / CMB: no verified public REJECT detection domain found; do not block whole suffixes.
+#
+# Carriers:
+# - China Telecom one-click login: id6.me skip-proxy + real-ip, open.e.189.cn real-ip (Tartarus2014).
+# - China Unicom Wo: wxh.wo.cn skip-proxy (Tartarus2014).
+# - China Broadnet: easy-login.10099.com.cn real-ip (Tartarus2014).
+# - China Mobile: no verified skip-proxy/REJECT detection domain found in public repos checked.
 #
 DOMAIN,msmp.abchina.com.cn
